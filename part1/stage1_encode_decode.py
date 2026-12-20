@@ -43,6 +43,7 @@ text = "the cat sat on the mat."
 ids = encode(text)      # text -> numbers
 print(ids[:20])         # show the first 20 numbers
 print(decode(ids))      # numbers -> text, which gives our sentence back
+print(to_id)            # the full map: every character and its ID
 
 # The first 50 characters of our real data file, as numbers.
 with open(DATA_FILE) as f:
