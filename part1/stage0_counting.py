@@ -6,8 +6,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 # Find data/data.txt no matter where you run the script from.
-# __file__ is this script, and parents[2] is the repository folder.
-DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "data.txt"
+# __file__ is this script, and parents[1] is the repository folder.
+DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "data.txt"
 
 # Read our tiny training text.
 with open(DATA_FILE) as f:
