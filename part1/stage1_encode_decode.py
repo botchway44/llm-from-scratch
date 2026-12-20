@@ -10,7 +10,9 @@ DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "data.txt"
 # The first character is a space, so the space gets ID 0.
 # The next character, 't', gets ID 1, then 'h' gets ID 2, and so on.
 # The position of a character in this string is its ID.
-alphabet = " thecasonlidgrm."
+# The last character, \n, is the 'new line' (what Enter types).
+# Our data file uses 24 different characters in total.
+alphabet = " thecasonlidgrm.bfpuvwy\n"
 
 # Step 2: build a dictionary that goes from a character to its ID.
 # A dictionary is a lookup table: give it a key, get back a value.
@@ -49,7 +51,7 @@ print()
 print(repr(data[:50]))
 print(encode(data[:50]))
 
-# Our alphabet only has 16 characters, so the data file must only use those.
+# Our alphabet only has 24 characters, so the data file must only use those.
 # This check tells you which characters are missing, instead of crashing.
 missing = sorted(set(data) - set(alphabet))
 if missing:
