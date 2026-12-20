@@ -3,9 +3,14 @@
 # Then we use those counts to write new text.
 
 from collections import Counter, defaultdict
+from pathlib import Path
+
+# Find data/data.txt no matter where you run the script from.
+# __file__ is this script, and parents[2] is the repository folder.
+DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "data.txt"
 
 # Read our tiny training text.
-with open("data.txt") as f:
+with open(DATA_FILE) as f:
     text = f.read()
 
 # For every letter, keep a tally of the letters that followed it.
