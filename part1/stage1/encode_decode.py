@@ -48,3 +48,14 @@ with open(DATA_FILE) as f:
 print()
 print(repr(data[:50]))
 print(encode(data[:50]))
+
+# Our alphabet only has 16 characters, so the data file must only use those.
+# This check tells you which characters are missing, instead of crashing.
+missing = sorted(set(data) - set(alphabet))
+if missing:
+    print("These characters are not in our alphabet yet:", missing)
+else:
+    # Every character is in the alphabet, so the WHOLE file becomes numbers.
+    print()
+    print("The whole file as numbers:")
+    print(encode(data))
