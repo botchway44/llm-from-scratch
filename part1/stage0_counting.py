@@ -2,8 +2,18 @@
 # We read the text once and count which letter comes after which.
 # Then we use those counts to write new text.
 
+import random
 from collections import Counter, defaultdict
 from pathlib import Path
+
+# Freeze the random choices, so you get the same text as the article.
+random.seed(42)
+
+# How to choose the next letter. Change this line, run the script, and compare the text:
+#   "most_common"  always the top letter (it gets stuck in a loop)
+#   "weighted"     random, but common letters are picked more often
+#   "random"       any letter that ever followed, all equally likely
+STRATEGY = "most_common"
 
 # Find data/data.txt no matter where you run the script from.
 # __file__ is this script, and parents[1] is the repository folder.
@@ -28,11 +38,17 @@ for letter in "the ":
     best = after[letter].most_common(1)[0][0]
     print(f"{letter!r} -> {best!r}")
 
-# Generate text: start with 't' and always pick the most common next letter.
+# Generate text: start with 't' and pick each next letter with the chosen strategy.
 letter = "t"
 output = letter
 for _ in range(30):
-    letter = after[letter].most_common(1)[0][0]
+    options = after[letter]
+    if STRATEGY == "most_common":
+        letter = options.most_common(1)[0][0]
+    elif STRATEGY == "weighted":
+        letter = random.choices(list(options), weights=options.values())[0]
+    else:
+        letter = random.choice(list(options))
     output += letter
 
 print()
