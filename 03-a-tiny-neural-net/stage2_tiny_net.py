@@ -45,4 +45,4 @@ for size in (1, 2):
     different = {guess(cards, clue) for clue in clues}
     print(f"{size} number(s) per card: {len(different)} different guesses over {len(clues)} clues")
     for clue in ("the ", "cat ", "dog ", "mat."):
-        print(f"  {clue!r} -> {guess(cards, clue)!r}")
+        print(f"  {clue.replace(' ', '␣')!r} -> {guess(cards, clue).replace(' ', '␣')!r}")

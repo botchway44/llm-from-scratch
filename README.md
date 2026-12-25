@@ -6,30 +6,25 @@ You need Python 3.8 or newer. No other packages.
 
 ## Layout
 
-The code is grouped by part (one article each). A stage gets its own folder only when it grows beyond one file.
+One folder for each article, numbered in reading order and named after the article.
+
+| Folder | Script | What it does |
+|---|---|---|
+| `01-introduction` | `stage0_counting.py` | Counts which letter follows which, then writes text from the counts |
+| `02-turn-text-into-numbers` | `stage1_encode_decode.py` | Turns text into numbers and back |
+| `03-a-tiny-neural-net` | `stage2_tiny_net.py` | Gives every letter a card of numbers, then scores every letter |
+| `04-how-wrong-are-we` | `stage3_loss.py` | Measures how wrong the guesses are (the loss) |
+| `05-who-is-to-blame` | `stage3_blame_way1.py` | Finds the blame of a card, the first way |
+| `05-who-is-to-blame` | `stage3_blame_measure.py` | Checks that blame by changing one number |
+| `06-the-clue-cards-count-twice` | `stage3_blame.py` | Adds the second way, for the cards in the clue |
+| `07-changing-the-numbers` | `stage3_train.py` | Changes the numbers, round after round |
+
+`data/data.txt` is the tiny text we learn from.
+
+## Run a script
+
+From the repository folder, for example:
 
 ```
-data/
-  data.txt                  The tiny text we learn from
-part1/                          Introduction and Stage 1
-  stage0_counting.py            Stage 0: count which letter follows which
-  stage1_encode_decode.py       Stage 1: turn text into numbers and back
-part2/                          Stage 2
-  stage2_tiny_net.py            Stage 2: a tiny neural net (cards, scores, percentages)
-```
-
-| Part | Stage | File | What it does |
-|------|-------|------|--------------|
-| 1 | 0 | `part1/stage0_counting.py` | Counts which letter follows which, then writes text from the counts |
-| 1 | 1 | `part1/stage1_encode_decode.py` | Turns text into numbers and back |
-| 2 | 2 | `part2/stage2_tiny_net.py` | A cabinet of number cards that scores every letter, with 1 and 2 numbers per card |
-
-## Run a stage
-
-From the repository folder:
-
-```
-python3 part1/stage0_counting.py
-python3 part1/stage1_encode_decode.py
-python3 part2/stage2_tiny_net.py
+python3 07-changing-the-numbers/stage3_train.py
 ```
