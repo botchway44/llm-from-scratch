@@ -50,6 +50,7 @@ Each folder belongs to one article. The number shows the reading order. The top 
 | [6. The clue cards count twice](https://ebotwe.dev/writing/llm-from-scratch-the-clue-cards) | What did we miss? | [`06-the-clue-cards-count-twice`](06-the-clue-cards-count-twice) |
 | [7. Changing the numbers](https://ebotwe.dev/writing/llm-from-scratch-changing-the-numbers) | How does the machine learn? | [`07-changing-the-numbers`](07-changing-the-numbers) |
 | [8. More text, or two cards?](https://ebotwe.dev/writing/llm-from-scratch-more-text-or-two-cards) | What helps the machine use the clue? | [`08-more-text-or-two-cards`](08-more-text-or-two-cards) |
+| [9. Keep the order](https://ebotwe.dev/writing/llm-from-scratch-keep-the-order) | Does the order of the letters matter? | [`09-keep-the-order`](09-keep-the-order) |
 
 ## Run a script
 
