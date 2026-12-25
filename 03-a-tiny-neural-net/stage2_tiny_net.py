@@ -1,4 +1,9 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-a-tiny-neural-net
 # Stage 2: a tiny neural net. A cabinet of number cards, one card per letter.
+#
+# What you will see when you run it:
+#   Every letter gets a card of random numbers, so the guesses are bad.
+#   With 2 numbers on each card:   'the␣' -> 'l'     (␣ means a space)
 
 import math
 import random

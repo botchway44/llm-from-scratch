@@ -1,4 +1,9 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-numbers
 # Stage 1: turn text into numbers, and numbers back into text.
+#
+# What you will see when you run it:
+#   Each character gets a number, and the numbers turn back into the same text:
+#     the cat   ->   1, 2, 3, 0, 4, 5, 1
 
 from pathlib import Path
 

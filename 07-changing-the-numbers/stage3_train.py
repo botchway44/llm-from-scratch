@@ -1,3 +1,11 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-changing-the-numbers
+# Change the numbers against their blame, so the loss goes down. This is called training.
+#
+# What you will see when you run it:
+#   round 0: average loss 3.162
+#   round 100: average loss 2.737
+#   The catch: the machine still guesses a space for 404 of the 405 questions.
+
 import math, random
 from collections import Counter
 from pathlib import Path

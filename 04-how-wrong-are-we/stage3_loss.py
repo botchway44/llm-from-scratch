@@ -1,3 +1,12 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-how-wrong-are-we
+# Measure how wrong the machine is. The number we get is called the loss.
+# Smaller is better. The cards are still random, so the loss is large.
+#
+# What you will see when you run it:
+#   average over all 405 questions: 3.162
+#   a blind guess (24 equal shares): 3.178
+#   A question is 4 letters and the letter after them.
+
 import math, random
 from pathlib import Path
 

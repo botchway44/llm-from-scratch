@@ -1,3 +1,12 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-the-clue-cards
+# A letter in the clue changes the loss in two ways. Add both, then check by measuring.
+#
+# What you will see when you run it:
+#   Now the calculation and the measurement agree:
+#   't' number 1: way 1 0.011 + way 2 0.065 = 0.076
+#   wiggle 't' number 1: loss moves 0.076 per unit
+#   (To wiggle a number means to change it a tiny bit.)
+
 import math, random
 
 alphabet = " thecasonlidgrm.bfpuvwy\n"

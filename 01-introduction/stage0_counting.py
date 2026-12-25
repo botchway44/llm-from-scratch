@@ -1,6 +1,11 @@
-# Stage 0: the dumbest next-token predictor.
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-introduction
+# Stage 0: the simplest way to guess the next letter.
 # We read the text once and count which letter comes after which.
 # Then we use those counts to write new text.
+#
+# What you will see when you run it:
+#   letter -> most common next letter, then text that gets stuck:
+#     the the the the the the the the
 
 import random
 from collections import Counter, defaultdict

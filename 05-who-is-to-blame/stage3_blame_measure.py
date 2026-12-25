@@ -1,3 +1,10 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame
+# Check the blame by really changing one card number a little, then measuring the loss again.
+#
+# What you will see when you run it:
+#   card number 1 of 'c': -0.156 -> -0.146
+#   the loss goes down by 0.002570
+
 import math, random
 
 alphabet = " thecasonlidgrm.bfpuvwy\n"

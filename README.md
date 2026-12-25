@@ -1,30 +1,75 @@
 # LLM from scratch
 
-Code for the "LLM from scratch" article series. We build a tiny language model from the bottom up, one stage at a time, using characters as tokens in the early lessons.
+A **language model** guesses what comes next in a text. Inside, it is many numbers, and a fixed way to calculate with them. A computer program does the calculation. ChatGPT and Claude are built around very large language models.
 
-You need Python 3.8 or newer. No other packages.
+Here we build a very small one, so that you can see every number. **You will not get a chatbot that you can use.** You will learn the main ideas behind the large ones, each with a simple comparison from daily life.
 
-## Layout
+Think of a toy car made to show how an engine works. You cannot drive it to town. But you can open it, turn each part, and see what that part does.
 
-One folder for each article, numbered in reading order and named after the article.
+This is the code for the article series. **[Read the series](https://ebotwe.dev/writing/series/llm-from-scratch)**, or start with the [introduction](https://ebotwe.dev/writing/llm-from-scratch-introduction).
 
-| Folder | Script | What it does |
+## The idea in one picture
+
+You read `the cat sat on the` and you can guess the next word. Our machine does a smaller job: it guesses the **next letter**. From article 3 on, it reads **4 letters** first.
+
+```text
+  the␣          →        ?
+  4 letters we give      the letter it must guess   (here: c, as in "the cat")
+  (the clue)             (the answer)
+```
+
+`␣` means a space.
+
+The machine has no rules about English. It only has numbers. At the start the numbers are random, so the guesses are bad. Then we measure how bad, find which numbers caused it, and change them.
+
+```text
+  guess  →  how wrong?  →  which numbers are to blame?  →  change them  →  guess again
+```
+
+## The text it learns from
+
+One small file, [`data/data.txt`](data/data.txt), with 409 characters:
+
+```text
+the little cat sat on the mat. the little dog ran to the cat.
+```
+
+## The articles and their code
+
+Each folder belongs to one article. The number shows the reading order. The top of each script says what it does and what you will see when you run it.
+
+| Article | The question | Code |
 |---|---|---|
-| `01-introduction` | `stage0_counting.py` | Counts which letter follows which, then writes text from the counts |
-| `02-turn-text-into-numbers` | `stage1_encode_decode.py` | Turns text into numbers and back |
-| `03-a-tiny-neural-net` | `stage2_tiny_net.py` | Gives every letter a card of numbers, then scores every letter |
-| `04-how-wrong-are-we` | `stage3_loss.py` | Measures how wrong the guesses are (the loss) |
-| `05-who-is-to-blame` | `stage3_blame_way1.py` | Finds the blame of a card, the first way |
-| `05-who-is-to-blame` | `stage3_blame_measure.py` | Checks that blame by changing one number |
-| `06-the-clue-cards-count-twice` | `stage3_blame.py` | Adds the second way, for the cards in the clue |
-| `07-changing-the-numbers` | `stage3_train.py` | Changes the numbers, round after round |
-
-`data/data.txt` is the tiny text we learn from.
+| [1. Introduction](https://ebotwe.dev/writing/llm-from-scratch-introduction) | Can counting alone write text? | [`01-introduction`](01-introduction) |
+| [2. Turn text into numbers](https://ebotwe.dev/writing/llm-from-scratch-numbers) | How does a computer read letters? | [`02-turn-text-into-numbers`](02-turn-text-into-numbers) |
+| [3. A tiny neural net](https://ebotwe.dev/writing/llm-from-scratch-a-tiny-neural-net) | How can numbers make a guess? | [`03-a-tiny-neural-net`](03-a-tiny-neural-net) |
+| [4. How wrong are we?](https://ebotwe.dev/writing/llm-from-scratch-how-wrong-are-we) | How do we measure a bad guess? | [`04-how-wrong-are-we`](04-how-wrong-are-we) |
+| [5. Who is to blame?](https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame) | Which numbers made the guess bad? | [`05-who-is-to-blame`](05-who-is-to-blame) |
+| [6. The clue cards count twice](https://ebotwe.dev/writing/llm-from-scratch-the-clue-cards) | What did we miss? | [`06-the-clue-cards-count-twice`](06-the-clue-cards-count-twice) |
+| [7. Changing the numbers](https://ebotwe.dev/writing/llm-from-scratch-changing-the-numbers) | How does the machine learn? | [`07-changing-the-numbers`](07-changing-the-numbers) |
 
 ## Run a script
 
-From the repository folder, for example:
+You need Python 3.8 or newer. You do not need to install any other package.
 
 ```
+git clone https://github.com/botchway44/llm-from-scratch.git
+cd llm-from-scratch
 python3 07-changing-the-numbers/stage3_train.py
 ```
+
+You can also run the code inside each article, in your browser, with the **Run this code** button.
+
+In the file names, `stage0` to `stage3` are the big steps of the machine: counting, numbers, a tiny neural net, and **training** (changing the numbers until the guesses get better). Training takes several articles, so several files start with `stage3`.
+
+## Questions and mistakes
+
+Did you find a mistake, in an article or in the code? Is something hard to understand? [Open an issue](https://github.com/botchway44/llm-from-scratch/issues/new). An **issue** is a public note on GitHub. You need a free GitHub account.
+
+It helps if you write:
+
+* which article or file
+* the sentence or line
+* what you expected, and what you saw
+
+No question is too simple. If one part is hard for you, it is probably hard for other readers too.

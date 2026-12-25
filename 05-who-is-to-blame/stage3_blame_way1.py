@@ -1,3 +1,12 @@
+# The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame
+# Work out the blame of a card number: how fast the loss changes when we change the number.
+# For 'c' and 'l' the result agrees with the measured change. For 't' it does not.
+# The next article (the clue cards count twice) finds the missing part.
+#
+# What you will see when you run it:
+#   'c' number 1: Way 1 says -0.257  but the loss really moves -0.257
+#   't' number 1: Way 1 says 0.011  but the loss really moves 0.076
+
 import math, random
 
 alphabet = " thecasonlidgrm.bfpuvwy\n"
