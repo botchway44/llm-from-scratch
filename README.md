@@ -34,6 +34,8 @@ One small file, [`data/data.txt`](data/data.txt), with 409 characters:
 the little cat sat on the mat. the little dog ran to the cat.
 ```
 
+From article 8 on, some scripts also read a bigger file, [`data/big.txt`](data/big.txt), with about 20,000 characters. It is made from the same 24 letters and the same kind of words, by [`data/make_big_text.py`](data/make_big_text.py).
+
 ## The articles and their code
 
 Each folder belongs to one article. The number shows the reading order. The top of each script says what it does and what you will see when you run it.
@@ -47,6 +49,7 @@ Each folder belongs to one article. The number shows the reading order. The top 
 | [5. Who is to blame?](https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame) | Which numbers made the guess bad? | [`05-who-is-to-blame`](05-who-is-to-blame) |
 | [6. The clue cards count twice](https://ebotwe.dev/writing/llm-from-scratch-the-clue-cards) | What did we miss? | [`06-the-clue-cards-count-twice`](06-the-clue-cards-count-twice) |
 | [7. Changing the numbers](https://ebotwe.dev/writing/llm-from-scratch-changing-the-numbers) | How does the machine learn? | [`07-changing-the-numbers`](07-changing-the-numbers) |
+| [8. More text, or two cards?](https://ebotwe.dev/writing/llm-from-scratch-more-text-or-two-cards) | What helps the machine use the clue? | [`08-more-text-or-two-cards`](08-more-text-or-two-cards) |
 
 ## Run a script
 
