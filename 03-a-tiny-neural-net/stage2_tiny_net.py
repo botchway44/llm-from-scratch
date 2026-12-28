@@ -1,53 +1,29 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-a-tiny-neural-net
-# Stage 2: a tiny neural net. A cabinet of number cards, one card per letter.
-#
-# What you will see when you run it:
-#   Every letter gets a card of random numbers, so the guesses are bad.
-#   With 2 numbers on each card:   'the␣' -> 'l'     (␣ means a space)
+import sys
+sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
 
-import math
-import random
-from pathlib import Path
+from machine import *
 
-# Find data/data.txt no matter where you run the script from.
-DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "data.txt"
+# One card for each of the 24 letters, with 2 random numbers on each card.
+machine = Machine(Kinds.AVERAGE, numbers_per_card=2, letters=COURSE_LETTERS)
 
-alphabet = " thecasonlidgrm.bfpuvwy\n"
-to_id = {ch: i for i, ch in enumerate(alphabet)}
-id_to = {i: ch for ch, i in to_id.items()}
+cards = machine.pick_up_cards("the ")        # the four cards of the clue
+pool = machine.make_pool("the ")             # move 1: average the cards
+scores = machine.score_all(pool)             # move 2: score every letter
+shares = machine.turn_into_shares(scores)    # move 3: turn the scores into shares
 
-# Every 4-letter clue that appears in our file.
-data = open(DATA_FILE).read()
-clues = sorted({data[i:i + 4] for i in range(len(data) - 4)})
+for letter, card in zip("the ", cards):
+    print("card of %r:" % letter, [round(x, 3) for x in card])
+print("pool:", [round(x, 3) for x in pool])
+for letter in "cl":
+    i = machine.letters.index(letter)
+    print("%r: score %.3f, share %.2f%%" % (letter, scores[i], 100 * shares[i]))
+print("guess:", repr(machine.guess("the ")))     # all three moves in one call
 
-# The cabinet: one card per letter, `size` random numbers on each card.
-# The seed freezes the "random" numbers, so everyone gets the same cards.
-def make_cards(size):
-    random.seed(42)
-    return [[random.uniform(-1, 1) for _ in range(size)] for _ in alphabet]
-
-# The three moves: clue in, percentages for every letter out.
-def predict(cards, clue):
-    size = len(cards[0])
-    ids = [to_id[ch] for ch in clue]
-
-    # Move 1: average the clue's cards into one card (the pool).
-    pool = [sum(cards[i][d] for i in ids) / len(ids) for d in range(size)]
-
-    # Move 2: score every letter. Multiply the pool by its card, number by number, then add up.
-    scores = [sum(p * c for p, c in zip(pool, card)) for card in cards]
-
-    # Move 3: softmax. Turn the scores into percentages that add up to 100.
-    e = [math.exp(s) for s in scores]
-    return [x / sum(e) for x in e]
-
-def guess(cards, clue):
-    probs = predict(cards, clue)
-    return id_to[probs.index(max(probs))]
-
-for size in (1, 2):
-    cards = make_cards(size)
-    different = {guess(cards, clue) for clue in clues}
-    print(f"{size} number(s) per card: {len(different)} different guesses over {len(clues)} clues")
-    for clue in ("the ", "cat ", "dog ", "mat."):
-        print(f"  {clue.replace(' ', '␣')!r} -> {guess(cards, clue).replace(' ', '␣')!r}")
+# How many different guesses can the machine make, with more numbers on a card?
+text = read_text("data.txt")
+clues = sorted({clue for clue, answer in generate_questions(text)})
+for size in (1, 2, 3, 5):
+    machine = Machine(Kinds.AVERAGE, numbers_per_card=size, letters=COURSE_LETTERS)
+    guesses = {machine.guess(clue) for clue in clues}
+    print(size, "number(s) per card:", len(guesses), "different guesses over", len(clues), "clues")

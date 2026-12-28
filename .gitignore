@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.vscode/
+.idea/
+# machines that you save with machine.save("name")
+saved/

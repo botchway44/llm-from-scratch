@@ -38,7 +38,7 @@ From article 8 on, some scripts also read a bigger file, [`data/big.txt`](data/b
 
 ## The articles and their code
 
-Each folder belongs to one article. The number shows the reading order. The top of each script says what it does and what you will see when you run it.
+Each folder belongs to one article. The number shows the reading order. Each script uses our small library, `machine`. In each folder, `by-hand` holds the same script with every step written out, and the top of most of those says what it does and what you will see.
 
 | Article | The question | Code |
 |---|---|---|
@@ -57,9 +57,22 @@ Each folder belongs to one article. The number shows the reading order. The top 
 | [Worksheet: two cards](https://ebotwe.dev/writing/llm-from-scratch-worksheet-two-cards) | What changes with two cards? | [`12-worksheet-two-cards`](12-worksheet-two-cards) |
 | [Worksheet: eight numbers](https://ebotwe.dev/writing/llm-from-scratch-worksheet-eight-numbers) | What does the best card machine calculate? | [`13-worksheet-eight-numbers`](13-worksheet-eight-numbers) |
 
+## The library
+
+A **library** is code that somebody has already written, so that you can use it in your own program. Ours is the folder [`machine`](machine). It holds the three kinds of machine that the articles use so far: counting, average and joined.
+
+```python
+from machine import *
+
+machine = load(Models.SANKOFA_8)     # a machine that has already learned
+print(machine.guess("the "))         # the next letter: c
+```
+
+Save this in a file in the top folder, and run it there. The library keeps the code short, and the articles explain the maths inside each call. It has the [MIT license](LICENSE).
+
 ## Run a script
 
-You need Python 3.8 or newer. You do not need to install any other package.
+You need Python 3.9 or newer. You do not need to install any other package. Copy the three lines below into a terminal, one at a time.
 
 ```
 git clone https://github.com/botchway44/llm-from-scratch.git
@@ -68,6 +81,12 @@ python3 07-changing-the-numbers/stage3_train.py
 ```
 
 You can also run the code inside each article, in your browser, with the **Run this code** button.
+
+To run the same script with every step written out:
+
+```
+python3 07-changing-the-numbers/by-hand/stage3_train.py
+```
 
 In the file names, `stage0` to `stage3` are the big steps of the machine: counting, numbers, a tiny neural net, and **training** (changing the numbers until the guesses get better). Training takes several articles, so several files start with `stage3`.
 
