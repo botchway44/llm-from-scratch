@@ -1,11 +1,9 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 from machine import *
 
-machine = Machine(Kinds.AVERAGE, letters=COURSE_LETTERS)     # the same cards as before
-pool = machine.make_pool("the ")
+machine = Machine(Kinds.AVERAGE, lookback=4, letters=COURSE_LETTERS)     # the same cards as before
+cards = machine.pick_up_cards("the ")
+pool = machine.make_pool(cards)
 shares = machine.shares("the ")
 full = machine.find_blame("the ", "c")                       # the library finds the full blame
 

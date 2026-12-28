@@ -1,14 +1,11 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-changing-the-numbers
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 from collections import Counter
 from machine import *
 
 text = read_text("data.txt")
 
 def start():
-    return Machine(Kinds.AVERAGE, step=0.5, letters=COURSE_LETTERS)     # always the same random cards
+    return Machine(Kinds.AVERAGE, lookback=4, step=0.5, letters=COURSE_LETTERS)     # always the same random cards
 
 def show(when, machine):
     for answer in "cm":

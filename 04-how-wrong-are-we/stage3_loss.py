@@ -1,11 +1,8 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-how-wrong-are-we
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 import math
 from machine import *
 
-machine = Machine(Kinds.AVERAGE, letters=COURSE_LETTERS)     # the cards of Stage 2
+machine = Machine(Kinds.AVERAGE, lookback=4, letters=COURSE_LETTERS)     # the cards of Stage 2; lookback=4: a clue is 4 letters
 questions = machine.generate_questions(read_text("data.txt"))
 
 # how_wrong is the loss of one question: -ln(share of the right letter)

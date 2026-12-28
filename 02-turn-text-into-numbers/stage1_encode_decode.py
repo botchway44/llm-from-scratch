@@ -1,7 +1,4 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-numbers
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 from machine import *
 
 # The machine keeps one list of letters. A letter's place in this list is its ID.

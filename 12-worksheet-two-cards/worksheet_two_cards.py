@@ -1,7 +1,4 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-worksheet-two-cards
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 import random
 from machine import *
 

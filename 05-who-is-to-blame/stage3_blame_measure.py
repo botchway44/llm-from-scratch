@@ -1,10 +1,7 @@
 # The article that explains this code: https://ebotwe.dev/writing/llm-from-scratch-who-is-to-blame
-import sys
-sys.path.insert(0, sys.path[0] + "/..")     # so that Python finds our library, the folder machine
-
 from machine import *
 
-machine = Machine(Kinds.AVERAGE, letters=COURSE_LETTERS)     # the same cards as before
+machine = Machine(Kinds.AVERAGE, lookback=4, letters=COURSE_LETTERS)     # the same cards as before
 
 # Change card number 1 of one letter, run the whole machine again, then put the old number back.
 def try_change(letter, change):
