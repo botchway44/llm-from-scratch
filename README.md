@@ -53,6 +53,8 @@ Each folder belongs to one article. The number shows the reading order. Each scr
 | [9. Keep the order](https://ebotwe.dev/writing/llm-from-scratch-keep-the-order) | Does the order of the letters matter? | [`09-keep-the-order`](09-keep-the-order) |
 | [10. What we built](https://ebotwe.dev/writing/llm-from-scratch-what-we-built) | What did we build, and how big is it? | [`10-what-we-built`](10-what-we-built) |
 | [11. Practice text and new text](https://ebotwe.dev/writing/llm-from-scratch-practice-and-new-text) | Does it work on text it never practised? | [`14-practice-and-new-text`](14-practice-and-new-text) |
+| [12. How can numbers hold a word?](https://ebotwe.dev/writing/llm-from-scratch-numbers-hold-a-word) | How can a few numbers build any word? | [`15-numbers-hold-a-word`](15-numbers-hold-a-word) |
+| [13. The real names, and today's systems](https://ebotwe.dev/writing/llm-from-scratch-real-names) | What do other people call these things? | [`16-real-names`](16-real-names) |
 | [Worksheet: one card](https://ebotwe.dev/writing/llm-from-scratch-worksheet-one-card) | Can you do the sums by hand? | [`11-worksheet-one-card`](11-worksheet-one-card) |
 | [Worksheet: two cards](https://ebotwe.dev/writing/llm-from-scratch-worksheet-two-cards) | What changes with two cards? | [`12-worksheet-two-cards`](12-worksheet-two-cards) |
 | [Worksheet: eight numbers](https://ebotwe.dev/writing/llm-from-scratch-worksheet-eight-numbers) | What does the best card machine calculate? | [`13-worksheet-eight-numbers`](13-worksheet-eight-numbers) |
