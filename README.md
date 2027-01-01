@@ -59,6 +59,8 @@ Each folder belongs to one article. The number shows the reading order. Each scr
 | [Worksheet: two cards](https://ebotwe.dev/writing/llm-from-scratch-worksheet-two-cards) | What changes with two cards? | [`12-worksheet-two-cards`](12-worksheet-two-cards) |
 | [Worksheet: eight numbers](https://ebotwe.dev/writing/llm-from-scratch-worksheet-eight-numbers) | What does the best card machine calculate? | [`13-worksheet-eight-numbers`](13-worksheet-eight-numbers) |
 
+<a id="run-a-script"></a>
+
 ## Start here
 
 You need **Python** 3.9 or newer, from [python.org](https://www.python.org/downloads/), and **Git**, from [git-scm.com](https://git-scm.com/downloads). Type these lines into a terminal, one at a time.
